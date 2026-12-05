@@ -28,8 +28,13 @@ A minimalist social learning platform built with Swiss design principles.
 ### Quick Start
 
 ```bash
-# Start database and API
+# Start the media service and the local blockchain node
 docker-compose up -d
+
+# Start the API server (in a new terminal, not started by docker-compose)
+cd server
+npm install
+npm run dev
 
 # Start frontend (in new terminal)
 cd client
@@ -43,13 +48,11 @@ npm run dev
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` and configure:
+Copy `.env.example` to `.env` and configure. The API listens on port 5002 by default (`PORT` in `server/src/index.js`), the frontend on port 3004. The media service in `docker-compose.yml` runs on port 4000.
 ```
-DOCKER_USERNAME=your_docker_username
-DOCKER_PASSWORD=your_docker_password
-VITE_API_URL=http://localhost:5000
+VITE_API_URL=http://localhost:5002
 DATABASE_URL=postgres://user:password@localhost:5432/unitex
-PORT=5000
+PORT=5002
 ```
 
 ## Design System
